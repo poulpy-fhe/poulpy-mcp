@@ -1,0 +1,12 @@
+{
+  "name": "poulpy-fhe",
+  "owner": { "name": "Poulpy", "url": "https://www.poulpy.dev" },
+  "description": "Plugins for building encrypted computations with Poulpy, the Rust FHE library.",
+  "plugins": [
+    {
+      "name": "poulpy",
+      "source": "./plugins/poulpy",
+      "description": "Poulpy FHE docs, maintained examples and benchmarks, with a skill for building and verifying encrypted computations in Rust."
+    }
+  ]
+}

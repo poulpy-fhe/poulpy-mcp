@@ -1,0 +1,10 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.poulpy-fhe/poulpy",
+  "title": "Poulpy FHE",
+  "description": "Docs, maintained examples and CPU/GPU benchmarks for Poulpy, the Rust FHE library.",
+  "websiteUrl": "https://www.poulpy.dev/docs/mcp/",
+  "repository": { "url": "https://github.com/poulpy-fhe/poulpy-mcp", "source": "github" },
+  "version": "0.1.0",
+  "remotes": [{ "type": "streamable-http", "url": "https://www.poulpy.dev/mcp" }]
+}

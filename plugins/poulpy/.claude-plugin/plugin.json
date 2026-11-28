@@ -1,0 +1,11 @@
+{
+  "name": "poulpy",
+  "displayName": "Poulpy: Encrypted Computing",
+  "version": "0.1.0",
+  "description": "Build applications that compute on encrypted data with Poulpy, the open-source Rust FHE library. Claude gets Poulpy's docs, maintained examples and measured CPU/GPU benchmarks, and a skill for choosing a scheme, starting from a working example and checking the decrypted result.",
+  "author": { "name": "Poulpy", "url": "https://www.poulpy.dev" },
+  "homepage": "https://www.poulpy.dev/docs/mcp/",
+  "repository": "https://github.com/poulpy-fhe/poulpy-mcp",
+  "license": "Apache-2.0",
+  "keywords": ["fhe", "homomorphic-encryption", "ckks", "tfhe", "rust", "privacy", "cryptography"]
+}

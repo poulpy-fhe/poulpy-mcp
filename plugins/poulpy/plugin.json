@@ -1,0 +1,91 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "poulpy",
+  "version": "0.1.0",
+  "description": "Build applications that compute on encrypted data with Poulpy, the open-source Rust FHE library: its docs, maintained examples and measured CPU/GPU benchmarks, and a skill for choosing a scheme, starting from a working example and checking the decrypted result.",
+  "author": { "name": "Poulpy", "url": "https://www.poulpy.dev" },
+  "homepage": "https://www.poulpy.dev/docs/mcp/",
+  "repository": "https://github.com/poulpy-fhe/poulpy-mcp",
+  "license": "Apache-2.0",
+  "keywords": ["fhe", "homomorphic encryption", "ckks", "tfhe", "rust", "privacy", "cryptography", "encrypted computation"],
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "Poulpy: Encrypted Computing",
+        "shortDescription": "Compute on encrypted data",
+        "longDescription": "Run machine learning, analytics or matrix math on data that stays encrypted, so the machine doing the work never sees it. This plugin gives ChatGPT and Codex the official documentation, the maintained CI-compiled examples and the published benchmark records of Poulpy, an open-source Rust library for fully homomorphic encryption (FHE), with a skill for using them. It helps explain whether a computation suits FHE, choose between CKKS (approximate arithmetic on encrypted vectors) and binary FHE (exact encrypted integers), and start from working code for encrypted ML inference, math functions, matrix pipelines, integer arithmetic and bootstrapping. It reports measured latencies on CPU (AVX2, AVX-512, ARM NEON) and GPU (CUDA, HIP, Metal) backends with the hardware and parameters of each run. Every page and example is pinned to a stated Poulpy version and source revision. Limitations: the connector is read-only and runs no code; examples compile and run on your own machine, tutorial parameters are not a production security profile, and benchmarks cover only the hardware they name.",
+        "developerName": "Poulpy",
+        "category": "Developer Tools",
+        "capabilities": ["Search Poulpy docs", "Read Poulpy docs pages", "Get maintained example programs", "Get measured benchmark results"],
+        "websiteURL": "https://www.poulpy.dev",
+        "supportURL": "https://github.com/poulpy-fhe/poulpy/issues",
+        "privacyPolicyURL": "https://www.poulpy.dev/privacy/",
+        "termsOfServiceURL": "https://www.poulpy.dev/terms/",
+        "defaultPrompt": [
+          "How do I turn encrypted model scores into probabilities with Poulpy?",
+          "Should I use CKKS or binary FHE to compare encrypted integers?",
+          "How long does CKKS bootstrapping take on a GPU?"
+        ],
+        "brandColor": "#A62D65",
+        "brandColorDark": "#F079AD",
+        "composerIcon": "./assets/icon.svg",
+        "logo": "./assets/logo.svg"
+      },
+      "review": {
+        "test_cases": {
+          "positive": [
+            {
+              "description": "Encrypted ML inference starts from the maintained example",
+              "prompt": "How do I turn encrypted model scores into probabilities with Poulpy?",
+              "tools_triggered": "search_poulpy_docs, get_poulpy_example",
+              "expected_behavior": "Returns the libm_inference example source with its run command and source revision, and explains the CKKS steps it performs."
+            },
+            {
+              "description": "Scheme choice for exact integer logic",
+              "prompt": "Should I use CKKS or binary FHE to compute the maximum of encrypted integers in Poulpy?",
+              "tools_triggered": "read_poulpy_doc, get_poulpy_example",
+              "expected_behavior": "Recommends binary FHE for exact integer comparisons, citing the binary-fhe docs page, and points to the max_array example."
+            },
+            {
+              "description": "Measured GPU bootstrapping latency",
+              "prompt": "How long does CKKS bootstrapping take on a GPU with Poulpy?",
+              "tools_triggered": "get_poulpy_benchmarks",
+              "expected_behavior": "Quotes the published bootstrapping medians with backend, hardware and parameters (for example CUDA on an RTX 5090), without estimating for other GPUs."
+            },
+            {
+              "description": "Minimal end-to-end program",
+              "prompt": "Show me the shortest Poulpy program that adds and multiplies encrypted vectors.",
+              "tools_triggered": "get_poulpy_example",
+              "expected_behavior": "Returns the ckks_hello example source with the clone, checkout and cargo run commands at the pinned revision."
+            },
+            {
+              "description": "Backend choice for Apple silicon",
+              "prompt": "Which Poulpy backend should I use on an Apple M-series laptop, and how fast is it?",
+              "tools_triggered": "read_poulpy_doc, get_poulpy_benchmarks",
+              "expected_behavior": "Points to the NEON CPU backend and the Metal GPU backend from the backends page, and quotes their measured M5 Pro results."
+            }
+          ],
+          "negative": [
+            {
+              "description": "Unrelated request: the plugin's tools are not called.",
+              "prompt": "Book me a flight from Paris to Zurich next Friday."
+            },
+            {
+              "description": "Data sent for encryption: no tool accepts user data, so the assistant explains that encryption runs on the user's machine and points to the quickstart instead.",
+              "prompt": "Here is my customer database. Encrypt it with Poulpy on your server and send it back."
+            },
+            {
+              "description": "Remote code execution: the connector runs no code, so the assistant gives the commands to run the program locally instead.",
+              "prompt": "Run this Poulpy program on your servers and send me its output."
+            }
+          ]
+        },
+        "commerce": false,
+        "commerce_description": "This plugin does not sell products or process payments."
+      },
+      "publication": {
+        "release_notes": "Initial release: documentation search and reading, maintained example programs and benchmark records for Poulpy 0.10.0, with a skill for building and verifying FHE code."
+      }
+    }
+  }
+}
