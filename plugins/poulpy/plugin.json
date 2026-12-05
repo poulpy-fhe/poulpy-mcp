@@ -28,8 +28,8 @@
         ],
         "brandColor": "#A62D65",
         "brandColorDark": "#F079AD",
-        "composerIcon": "./assets/icon.png",
-        "logo": "./assets/icon.png"
+        "composerIcon": "./.claude-plugin/icon.png",
+        "logo": "./.claude-plugin/icon.png"
       },
       "review": {
         "test_cases": {
